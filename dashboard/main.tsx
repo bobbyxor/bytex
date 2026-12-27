@@ -51,7 +51,7 @@ function Home() {
         <div className="wrap intro">
           <div className="pitch">
             <div className="eyebrow">
-              <span className="stripe" /> Market Integrity Lab
+              <span className="stripe" /> Market Integrity Research Platform
             </div>
             <h1>
               Trust the signal,
@@ -234,7 +234,7 @@ function Reproduce() {
   return (
     <div className="wrap page docs">
       <small>03　/　Research protocol</small>
-      <h1>Reproduce the lab</h1>
+      <h1>Reproduce the study</h1>
       <p className="lead">
         All charts come from precomputed Bytex runs. The browser replays saved
         decisions and never submits orders.
@@ -401,7 +401,7 @@ function App() {
   const [page, scenario] = hash.slice(1).split("/");
   const active = nav.find((n) => n[0] === page) ?? nav[0];
   useEffect(() => {
-    document.title = active[1] + " · TwinTape Market Integrity Lab";
+    document.title = active[1] + " · TwinTape Market Integrity Research Platform";
   }, [active]);
   return (
     <>

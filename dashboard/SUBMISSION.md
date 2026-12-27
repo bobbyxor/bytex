@@ -36,7 +36,7 @@ The default run without --all requires no historical download. The extended run 
 
 What happens when the trading signal is wrong but the exchange still works? TwinTape checks a BTC impulse against a second venue before entering, while exits can proceed without that venue. Its native Bytex replay compares the original signal, a confirmation gate and randomized filters matched on activity. A false spike changes only the strategy’s observation. The underlying execution price stays clean.
 
-The gate blocked a fabricated entry and allowed an exit during a reference outage. It also missed a profitable trade when two legitimate prices differed. On one week of Binance and Bybit prices the guard reduced drawdown in both studies. It lost less than baseline on direct spot feeds and more using the archive reference. The same primary prices underlie both studies. Neither shows a profit. The project includes C# plugin source, reproducible fault fixtures, independent accounting checks and a static research dashboard.
+The gate blocked a fabricated entry and allowed an exit during a reference outage. It also missed a profitable trade when two legitimate prices differed. On one week of Binance and Bybit prices the guard reduced drawdown in both studies. It lost less than baseline on direct spot feeds and more using the archive reference. The same primary prices underlie both studies. Neither shows a profit. The project includes C# plugin source, reproducible fault fixtures, independent accounting checks and the TwinTape Market Integrity Research Platform.
 
 Include the AI disclosure above, upstream PR URL and video. Add a hosted URL only after verifying it.
 
@@ -46,10 +46,10 @@ Include the AI disclosure above, upstream PR URL and video. Add a hosted URL onl
 - [ ] Reproduce the experiment yourself. Explain why matching activity uses full-window counts and why passing fault tests does not establish an investment edge.
 - [ ] Recheck the [organizer rules](https://github.com/BYTEX-TRADE/bytex/blob/main/.github/hackathon/README.md), [DoraHacks terms](https://dorahacks.io/hackathon/bytex-trading-engine/detail), registration, Discord membership, AI disclosure and personal authorship. Confirm January 6, 2027 at 23:59 UTC.
 - [ ] Compare upstream main with the engine pin and inspect new overlapping submissions. PR #1648 uses ETH confirmation for BTC. TwinTape tests same-asset faults with clean execution, reference-independent exits and matched controls.
-- [ ] Review both diffs and authorize publication to bobbyxor/bytex. Push branches separately without force. Only feat/twintape should target BYTEX-TRADE/bytex main.
+- [ ] Verify feat/twintape and twintape-platform on bobbyxor/bytex against the approved release. Only feat/twintape should target BYTEX-TRADE/bytex main.
 - [ ] Verify AWS eligibility, pricing and no out-of-pocket exposure before hosting. Use dashboard/README.md. Keep the native submission independent of deployment.
 - [ ] Personally review and open the PR, link it through DoraHacks and verify receipt. Check reviewer comments regularly through the deadline. Organizers can close the reviewed PR without merging.
 
 ## Release validation
 
-The pinned upstream Release build with the contribution produced zero warnings and errors. Eight solution projects passed 7,912 tests with 24 skipped and zero failures. The initial upstream-only environment had 7,910 passes. Two additional configuration discovery cases account for the difference. The 29 TwinTape tests ran separately. Both direct spot and archive runs matched their stored SHA-256 pins. Registration and Discord membership are user-confirmed. Publication, deployment, recording and submission remain pending.
+The pinned upstream Release build with the contribution produced zero warnings and errors. Eight solution projects passed 7,912 tests with 24 skipped and zero failures. The initial upstream-only environment had 7,910 passes. Two additional configuration discovery cases account for the difference. The 29 TwinTape tests ran separately. Both direct spot and archive runs matched their stored SHA-256 pins. Registration and Discord membership are user-confirmed. Deployment, recording and submission remain pending.
