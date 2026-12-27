@@ -1,0 +1,23 @@
+@import "tailwindcss";
+body{background:#091019;color:#edf3ff;font:16px/1.55 system-ui;accent-color:#6aebbe}
+.wrap{width:min(1120px,93%);margin:auto}
+header{border-bottom:1px solid #253344;padding:18px 0}
+i{display:inline-block;background:#6aebbe;color:#091019;padding:0 9px;border-radius:6px;margin-right:8px}
+small,.legend,select,button,table,pre{font:13px/1.6 ui-monospace,monospace}
+small{letter-spacing:.08em;color:#88ccb9;font-size:11px}
+p,.pair{color:#afbed0;max-width:80ch}
+section{border:1px solid #263446;border-radius:14px;background:#101a27;padding:clamp(14px,2vw,25px);min-width:0}
+h2,label{font-weight:600;font-size:18px}
+select,button{cursor:pointer;color:#edf3ff;background:#172537;padding:10px 16px;border-radius:7px;border:1px solid #35475c}
+button:not(.tick){background:#6aebbe;color:#071e19;font-weight:bold}
+button:hover,button[aria-pressed=true]{border-color:#6aebbe;background:#183839}
+strong{display:block;font-size:26px;margin:15px 0}
+.pair{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid #243244;font-size:14px}
+code{color:white}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0;color:#aabbcc}
+.legend span:first-child,a{color:#6aebbe}
+a{text-decoration:underline}
+table{width:100%;text-align:right;white-space:nowrap}
+td,th{padding:10px;border-top:1px solid #263446}
+td:first-child,th:first-child{text-align:left}
+@media(max-width:560px){header small{max-width:125px;text-align:right}code{font-size:12px}.tick{padding:9px 3px}}
