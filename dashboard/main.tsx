@@ -289,7 +289,7 @@ function App() {
                 </strong>
                 {Object.entries({
                   "Close spread": spread,
-                  "REF age at decision": arrival
+                  "Time since REF arrived": arrival
                     ? d.Second * 1000 + 1000 - arrival.arrivalMs + " ms"
                     : "Unavailable",
                   Baseline: base.Decisions[step].Action,
@@ -380,7 +380,7 @@ function App() {
             Static Bytex outputs from synthetic candles and a separate
             historical study. Buy 0.01 BTC on a 50 bp impulse. Require matching
             closes within 20 bp and a matching reference impulse. Exit on red
-            SIM candles, a 1% close loss, a five-minute limit or a primary gap.
+            SIM candles, a 1% close loss from average fill, a five-minute limit or a primary gap.
             Fees are 10 bp per fill. Correlated faults can pass. The historical
             guard lost 24.9608 USDT versus 23.0564 for baseline. No
             profitability claim.

@@ -19,13 +19,13 @@ All native changes are confined to examples/community/bobbyxor-twintape. No core
 
 ### Reproduction
 
-Use upstream 0cc833dadc17d5e616a2109f1c7f184541184ab8 with the native folder from c99c961f11226c6d52421d9564ca288542d5ac3a. Run from the repository root.
+Use upstream 0cc833dadc17d5e616a2109f1c7f184541184ab8 with the native folder from d4e24208b3ba8408642d856fd754e2a19e02b770. Run from the repository root.
 
 ```bash
 bash examples/community/bobbyxor-twintape/reproduce.sh --history
 ```
 
-The default run without --history requires no historical download. The extended run exercises 23 xUnit cases, CLI loading, repeated synthetic comparisons and 270 retained study ledgers. Timing, arrival ties, revisions, primary gaps, one-percent close loss, maximum holding time and independent exits have targeted tests.
+The default run without --history requires no historical download. The extended run exercises 29 xUnit cases, CLI loading, repeated synthetic comparisons and 270 retained study ledgers. Timing, arrival ties, revisions, primary gaps, one-percent close loss, maximum holding time and independent exits have targeted tests.
 
 **AI disclosure** — OpenAI Codex assisted with architecture, code, test design, research, running experiments, documentation and presentation. Before posting, describe the human review and reproduction you actually completed. Confirm the current contest disclosure terms and your right to submit.
 
@@ -69,4 +69,4 @@ The supplied 55-second MP4 is silent with captions. For a new recording run the 
 
 ## Validation record
 
-At native commit c99c961 the Release solution build completed with zero warnings and errors. The eight upstream test projects passed 7,912 tests with zero failures and 24 optional integration skips. The original environment baseline was 7,910 passes and 24 skips. The two new passes are configuration discovery cases for backtest.json and result.json. The 23 TwinTape tests run separately. A clean archive extraction reproduced runs.json, comparison.csv and study.json. The production browser checks passed at both widths. Hosting, personal eligibility, GitHub publication and submission are pending.
+At native commit c99c961 the Release solution build completed with zero warnings and errors. The eight upstream test projects passed 7,912 tests with zero failures and 24 optional integration skips. The original environment baseline was 7,910 passes and 24 skips. The two new passes are configuration discovery cases for backtest.json and result.json. The initial 23 TwinTape tests ran separately. The audit expanded coverage to 29 passing tests and repeated the 14 upstream example checks and the extended reproduction. A clean archive extraction reproduced runs.json, comparison.csv and study.json. The production browser checks passed at both widths. Hosting, personal eligibility, GitHub publication and submission are pending.

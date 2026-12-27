@@ -27,7 +27,7 @@ export function Comparison({ index }: { index: number }) {
       </h2>
       <p className="my-3">
         {history
-          ? "10,080 pairs of BTCUSDT minute candles from the FIIT STU research archive. Futures-source prices feed a simulated cash account. Arrivals are modeled."
+          ? "10,080 pairs of BTCUSDT minute candles from the FIIT STU research archive. Archived prices feed a cash simulator. The source documents futures connectors, with exact products unverified. Arrivals are modeled."
           : "The same injected observations reach all three arms."}{" "}
         Each of 16 seeded controls vetoes the same number of candidates and
         matches TwinTape’s realized blocks and orders. Repeated masks are
