@@ -1,7 +1,23 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import tailwindcss from "@tailwindcss/vite";
 
 export default {
   base: "./",
+  define: {
+    __EVIDENCE__: JSON.stringify(
+      Object.fromEntries(
+        readdirSync("public/evidence")
+          .sort()
+          .map((name) => [
+            name,
+            createHash("sha256")
+              .update(readFileSync("public/evidence/" + name))
+              .digest("hex"),
+          ]),
+      ),
+    ),
+  },
   plugins: [tailwindcss()],
   build: {
     license: { fileName: "licenses.md" },

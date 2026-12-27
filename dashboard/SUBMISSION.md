@@ -6,7 +6,7 @@
 
 ### What and why
 
-A corrupted candle can trigger a valid order. TwinTape asks whether an independent observation can block that order while still allowing an exit during loss of confirmation. The C# strategy pairs completed BTCUSDT minute candles by event time, enforces arrival and spread limits and trades only the primary cash simulator. The experiment changes the observed price without changing the execution bar. The two reference arrangements use scripted faults and archived Binance/Bybit prices with simulated arrival times.
+A corrupted candle can trigger a valid order. TwinTape asks whether an independent observation can block that order while still allowing an exit during loss of confirmation. The C# strategy pairs completed BTCUSDT minute candles by event time, enforces arrival and spread limits and trades only the primary cash simulator. The experiment changes the observed price without changing the execution bar. We use scripted faults, direct spot klines and a separate historical archive. Arrival times are modeled.
 
 All native changes are confined to examples/community/bobbyxor-twintape. No core changes or new .NET packages. The separate dashboard is optional.
 
@@ -14,18 +14,19 @@ All native changes are confined to examples/community/bobbyxor-twintape. No core
 
 - Six-minute CLI recovery case, four fills, 2.01 USDT fees, 9,987.99 USDT final account value and 12.01 USDT maximum drawdown. Starting cash is 10,000 USDT across both venues.
 - Across 14 synthetic fixtures the guard blocked 15 of 42 impulse candidates. Two vetoes were legitimate differences. The basis veto cost 2.986 USDT.
-- March 1–7, 2024 UTC. The guard vetoed 5 of 19 candidates, reduced drawdown and lost 1.90437390 USDT more than baseline. Nine of 16 activity-matched controls did better. No historical fault labels or evidence of profitability.
+- Research archive, March 1–7, 2024 UTC. The guard vetoed 5 of 19 candidates, reduced drawdown and lost 1.90437390 USDT more than baseline. Nine of 16 activity-matched controls did better. No historical fault labels or evidence of profitability.
+- Direct Binance and Bybit spot klines over the same week. One veto reduced the loss from 23.0564 to 18.8340 USDT. Median matched loss was 20.8741. The primary series matches the archive, so these results are dependent.
 - FIIT STU archived prices, modeled arrival times, futures-source data mapped to cash simulation. Source, citation, SHA-256 and normalization are in the README. No live trading.
 
 ### Reproduction
 
-Use upstream 0cc833dadc17d5e616a2109f1c7f184541184ab8 with the native folder from d4e24208b3ba8408642d856fd754e2a19e02b770. Run from the repository root.
+Use upstream 0cc833dadc17d5e616a2109f1c7f184541184ab8 with the native folder from aa8dc7c1a8946048b427c3189de7a44df54fa70f. Run from the repository root.
 
 ```bash
-bash examples/community/bobbyxor-twintape/reproduce.sh --history
+bash examples/community/bobbyxor-twintape/reproduce.sh --all
 ```
 
-The default run without --history requires no historical download. The extended run exercises 29 xUnit cases, CLI loading, repeated synthetic comparisons and 270 retained study ledgers. Timing, arrival ties, revisions, primary gaps, one-percent close loss, maximum holding time and independent exits have targeted tests.
+The default run without --all requires no historical download. The extended run exercises 29 xUnit cases, CLI loading, repeated synthetic comparisons and 288 retained study ledgers. Timing, arrival ties, revisions, primary gaps, one-percent close loss, maximum holding time and independent exits have targeted tests.
 
 **AI disclosure** — OpenAI Codex assisted with architecture, code, test design, research, running experiments, documentation and presentation. Before posting, describe the human review and reproduction you actually completed. Confirm the current contest disclosure terms and your right to submit.
 
@@ -35,27 +36,9 @@ The default run without --history requires no historical download. The extended 
 
 What happens when the trading signal is wrong but the exchange still works? TwinTape checks a BTC impulse against a second venue before entering, while exits can proceed without that venue. Its native Bytex replay compares the original signal, a confirmation gate and randomized filters matched on activity. A false spike changes only the strategy’s observation. The underlying execution price stays clean.
 
-The gate blocked a fabricated entry and allowed an exit during a reference outage. It also missed a profitable trade when two legitimate prices differed. On one week of historical Binance and Bybit prices the guard reduced drawdown but lost more money than baseline. That trade-off is the result. The project includes a compiled C# plugin, reproducible fault fixtures, independent accounting checks and a static research dashboard.
+The gate blocked a fabricated entry and allowed an exit during a reference outage. It also missed a profitable trade when two legitimate prices differed. On one week of Binance and Bybit prices the guard reduced drawdown in both studies. It lost less than baseline on direct spot feeds and more using the archive reference. The same primary prices underlie both studies. Neither shows a profit. The project includes C# plugin source, reproducible fault fixtures, independent accounting checks and a static research dashboard.
 
 Include the AI disclosure above, upstream PR URL and video. Add a hosted URL only after verifying it.
-
-## Narration and recording guide
-
-The supplied 55-second MP4 is silent with captions. For a new recording run the dashboard production server, install Python Playwright with system Chromium and FFmpeg, then run `python3 record.py` from dashboard in a directory without an existing TwinTape-final.mp4. Alternatively record these screens at 1440×900 and narrate in your own words.
-
-| Time | Show | Narration |
-|---|---|---|
-| 00 | Overview | Can a second market feed catch a faulty signal? |
-| 05 | Spike, minute 3 | Our strategy sees 51,000. The clean execution bar closes at 50,050. |
-| 10 | Recovery, minute 2 | The reference disappears. Both accounts can still exit. |
-| 15 | Minute 3 | Only the baseline buys without confirmation. |
-| 20 | Minute 5 | Agreement returns. TwinTape can enter again. |
-| 25 | Basis, minute 3 | A genuine venue premium can also trigger the veto. |
-| 30 | Comparison | That missed trade costs almost three USDT. |
-| 35 | History | We replayed one week of Binance and Bybit prices. |
-| 40 | Matched controls | The guard underperformed baseline and nine of sixteen matched controls. |
-| 45 | Candidate log | Arrival times are simulated. We cannot label these disagreements as faults. |
-| 50 | Reproduction | Download the pinned inputs guide, source and tests to check every fill. |
 
 ## Personal review and submission checklist
 
@@ -67,6 +50,6 @@ The supplied 55-second MP4 is silent with captions. For a new recording run the 
 - [ ] Verify AWS eligibility, pricing and no out-of-pocket exposure before hosting. Use dashboard/README.md. Keep the native submission independent of deployment.
 - [ ] Personally review and open the PR, link it through DoraHacks and verify receipt. Check reviewer comments regularly through the deadline. Organizers can close the reviewed PR without merging.
 
-## Validation record
+## Release validation
 
-At native commit c99c961 the Release solution build completed with zero warnings and errors. The eight upstream test projects passed 7,912 tests with zero failures and 24 optional integration skips. The original environment baseline was 7,910 passes and 24 skips. The two new passes are configuration discovery cases for backtest.json and result.json. The initial 23 TwinTape tests ran separately. The audit expanded coverage to 29 passing tests and repeated the 14 upstream example checks and the extended reproduction. A clean archive extraction reproduced runs.json, comparison.csv and study.json. The production browser checks passed at both widths. Hosting, personal eligibility, GitHub publication and submission are pending.
+The pinned upstream Release build with the contribution produced zero warnings and errors. Eight solution projects passed 7,912 tests with 24 skipped and zero failures. The initial upstream-only environment had 7,910 passes. Two additional configuration discovery cases account for the difference. The 29 TwinTape tests ran separately. Both direct spot and archive runs matched their stored SHA-256 pins. Registration and Discord membership are user-confirmed. Publication, deployment, recording and submission remain pending.
