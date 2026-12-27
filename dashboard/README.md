@@ -6,16 +6,18 @@ The evidence directory is a snapshot from feat/twintape. Download the source arc
 
 The chart samples combined USDT equity at each primary decision deadline. The table shows full-run statistics even during playback. SIM candle extrema equal the open/close extrema. Blue REF points show only observations available at the decision. The browser never executes Bytex.
 
-## AWS Amplify static hosting
+## AWS Amplify Gen 3 static hosting
 
-Only proceed after separate deployment approval and account-level confirmation that Basic hosting, builds and transfers incur no out-of-pocket cost or paid upgrade.
+Before Create and Deploy, verify the AWS account plan, credit expiry, Basic eligibility, available shared allowances and protection against charges. Basic costs $0 per month. CloudWatch Logs are billed separately and share a free allowance. Verify that logs and any required resources cannot produce out-of-pocket costs. Stop if this cannot be established. Keep paid upgrades, overage, custom domains and additional resources off.
 
-1. In Amplify Hosting create an app named `twintape`. Authorize the Amplify GitHub App for `bobbyxor/bytex` alone. Select only `twintape-platform` and enable monorepo mode with root `dashboard`.
-2. Set or verify `AMPLIFY_MONOREPO_APP_ROOT=dashboard`. Paste [the build specification](./amplify.yml) into the console build settings. This file lives in the app directory, so do not rely on automatic repository-root discovery. Run `npm ci` and `npm run build` from the app root. Publish `dist` relative to that directory.
-3. Enable automatic builds on the production branch only. Leave branch auto-discovery, PR previews and backend provisioning off. Use the supplied HTTPS hostname. No application secrets or personal access token are required.
-4. Check the deployed commit, HTTPS and all four routes. Compare the hosted evidence hashes against the approved build. Each future push to this branch triggers a build, so review changes and remaining allowances first.
+[Production access logs](https://docs.aws.amazon.com/amplify/latest/userguide/using-access-logs.html) default to 5% CloudWatch delivery. Prefer a staged Gen 3 CLI creation when logging must be disabled before first traffic. Only after verifying account protections, create without deploying, confirm the production branch and app root, and set both access log delivery rates to zero before deploying. From the repository root with the correct app selected, use `aws amplifygen3 logs edit --env production --access-log-cwl-sampling-rate 0 --access-log-s3-sampling-rate 0`. Verify settings and account coverage for remaining build logs. The console workflow below requires coverage from the first deployment.
 
-For manual verification, the static ZIP contains index.html at its root with assets, licenses and evidence alongside it.
+1. In the [Gen 3 console](https://us-east-2.console.aws.amazon.com/amplifygen3/home) choose Deploy from GitHub. Restrict the official Amplify GitHub App to `bobbyxor/bytex`. Select `twintape-platform` for production and `twintape` as the app name.
+2. Set **Root directory** to `dashboard` in the app settings. Keep [amplify.jsonc](../amplify.jsonc) at the repository root. Verify that the console shows a static Vite app with `npm ci`, `npm run build` and output `dist` relative to dashboard. Gen 3 manages Node.js 24. No adapter, application secrets, database or authentication are needed.
+3. Create and Deploy starts the production deployment. Under Settings → Environments enable deploy on push for production tracking only `twintape-platform`. Disable preview deploys on push and pull request before further pushes. By default preview can track all other branches. Check both environments after saving.
+4. Verify the deployment commit and supplied HTTPS hostname. Run `python3 smoke.py https://HOSTNAME/` from dashboard against the verified public origin. Check all routes, downloaded evidence hashes, build usage, logging and billing before sharing the URL.
+
+See AWS [deployment](https://docs.aws.amazon.com/amplify/latest/userguide/deploy-your-app-app.html), [configuration migration](https://docs.aws.amazon.com/amplify/latest/userguide/migrate-app.html) and [pricing](https://docs.aws.amazon.com/amplify/latest/userguide/pricing.html).
 
 ## Browser regression
 
