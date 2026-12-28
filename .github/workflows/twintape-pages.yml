@@ -1,0 +1,46 @@
+name: TwinTape production
+on:
+  push:
+    branches: [twintape-platform]
+permissions:
+  contents: read
+concurrency:
+  group: twintape-pages-production
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'bobbyxor/bytex'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Build static dashboard
+        working-directory: dashboard
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          test -s dist/index.html
+          test ! -e dist/_worker.js
+          test ! -e dist/functions
+      - name: Install Wrangler outside the application
+        working-directory: ${{ runner.temp }}
+        run: npm install --ignore-scripts --no-audit --no-fund --no-save wrangler@4.177.0
+      - name: Publish production assets to Cloudflare Pages
+        working-directory: ${{ runner.temp }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.TWINTAPE_CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.TWINTAPE_CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID" || {
+            echo "::error::Set both TwinTape Actions secrets before rerunning."
+            exit 1
+          }
+          ./node_modules/.bin/wrangler pages deploy "$GITHUB_WORKSPACE/dashboard/dist" \
+            --project-name=twintape --branch=twintape-platform --commit-hash="$GITHUB_SHA"
